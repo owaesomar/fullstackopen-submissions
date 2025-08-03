@@ -4,7 +4,6 @@ const Content = ({course}) => {
 
   return (
     <>      
-    <h1>hello</h1>
     <Part parts={course.parts}/>
     </> )
 }
