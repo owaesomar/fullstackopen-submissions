@@ -1,13 +1,11 @@
 import React from 'react'
 import Part from './Part'
-const Content = ({parts}) => {
-  
+const Content = ({course}) => {
+
   return (
     <>      
-    {parts.map((e)=>(  
-      <Part name={e.name} exercises={e.exercises} />        
-    ))
-    }
+    <h1>hello</h1>
+    <Part parts={course.parts}/>
     </> )
 }
 

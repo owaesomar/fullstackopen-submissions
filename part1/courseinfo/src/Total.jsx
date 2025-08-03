@@ -1,9 +1,18 @@
 import React from 'react'
 
 const Total = ({parts}) => {
+  console.log(parts)
+  let sum = 0
+  parts.map(e=>(
+  sum=sum+e.exercises))
   return (
-    <div><p>Number of exercises {parts[0].exercises + parts[1].exercises + parts[2].exercises}</p></div>
+   
+   <>
+   <p>Number of exercises {sum}
+    </p>
+   </>
   )
+
 }
 
 export default Total

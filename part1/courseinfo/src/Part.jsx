@@ -1,9 +1,13 @@
 import React from 'react'
 
-const Part = (props) => {
+const Part = ({parts}) => {
+  console.log(parts)
+  
   return (
     <div>
-        <p>{props.name} {props.exercises}</p>
+      {parts.map(e=>(
+        <p>{e.name} {e.exercises}</p>
+      ))}
     </div>
   )
 }
