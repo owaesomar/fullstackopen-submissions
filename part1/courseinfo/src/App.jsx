@@ -1,17 +1,25 @@
 import { useState } from "react";
-const StatisticsLine=({value,text})=>{
-  return(<>
-  <p>{text} {value}</p>
-
-  </>)
-}
+const StatisticsLine = ({ value, text }) => {
+  return (
+    <>
+      <table>
+        <tbody>
+          <tr>
+            <td>{text}</td>
+            <td>{value}</td>
+          </tr>
+        </tbody>
+      </table>
+    </>
+  );
+};
 
 const Statistics = (props) => {
   return (
     <>
       {props.good ? (
         <div>
-          <StatisticsLine text="good" value={props.good}  />
+          <StatisticsLine text="good" value={props.good} />
           <StatisticsLine text="neutral" value={props.neutral} />
           <StatisticsLine text="bad" value={props.bad} />
           <StatisticsLine text="average" value={props.average} />
@@ -30,12 +38,16 @@ const Statistics = (props) => {
 const Button = (props) => {
   return (
     <div>
-        <button onClick={()=>{
-            props.setValue(props.value + 1)
-        }}>{props.name}</button>
+      <button
+        onClick={() => {
+          props.setValue(props.value + 1);
+        }}
+      >
+        {props.name}
+      </button>
     </div>
-  )
-}
+  );
+};
 const App = () => {
   // save clicks of each button to its own state
   const [good, setGood] = useState(0);
@@ -49,14 +61,14 @@ const App = () => {
   let percentage = total ? (good / total) * 100 : 0;
   return (
     <>
-      <div >
+      <div>
         <h1>Give FeedBack</h1>
-        <div style={{display:"flex"}}>
-        <Button name={"good"} value={good} setValue={setGood} />
-        <Button name={"neutral"} value={neutral} setValue={setNeutral} />
-        <Button name={"bad"} value={bad} setValue={setBad} />
+        <div style={{ display: "flex" }}>
+          <Button name={"good"} value={good} setValue={setGood} />
+          <Button name={"neutral"} value={neutral} setValue={setNeutral} />
+          <Button name={"bad"} value={bad} setValue={setBad} />
         </div>
-        </div>
+      </div>
       <div>
         <Statistics
           good={good}
