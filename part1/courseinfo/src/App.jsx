@@ -1,16 +1,21 @@
 import { useState } from "react";
-import Feedback from "./Feedback";
+const StatisticsLine=({value,text})=>{
+  return(<>
+  <p>{text} {value}</p>
+
+  </>)
+}
+
 const Statistics = (props) => {
   return (
     <>
       {props.good ? (
         <div>
-          <h1>Statistics</h1>
-          <p>good {props.good}</p>
-          <p>neutral {props.neutral}</p>
-          <p>bad {props.bad}</p>
-          <p>average {props.average}</p>
-          <p>percentage {props.percentage} %</p>
+          <StatisticsLine text="good" value={props.good}  />
+          <StatisticsLine text="neutral" value={props.neutral} />
+          <StatisticsLine text="bad" value={props.bad} />
+          <StatisticsLine text="average" value={props.average} />
+          <StatisticsLine text="percentage" value={props.percentage} />
         </div>
       ) : (
         <div>
@@ -22,6 +27,15 @@ const Statistics = (props) => {
   );
 };
 
+const Button = (props) => {
+  return (
+    <div>
+        <button onClick={()=>{
+            props.setValue(props.value + 1)
+        }}>{props.name}</button>
+    </div>
+  )
+}
 const App = () => {
   // save clicks of each button to its own state
   const [good, setGood] = useState(0);
@@ -35,12 +49,14 @@ const App = () => {
   let percentage = total ? (good / total) * 100 : 0;
   return (
     <>
-      <div>
+      <div >
         <h1>Give FeedBack</h1>
-        <Feedback name={"good"} value={good} setValue={setGood} />
-        <Feedback name={"neutral"} value={neutral} setValue={setNeutral} />
-        <Feedback name={"bad"} value={bad} setValue={setBad} />
-      </div>
+        <div style={{display:"flex"}}>
+        <Button name={"good"} value={good} setValue={setGood} />
+        <Button name={"neutral"} value={neutral} setValue={setNeutral} />
+        <Button name={"bad"} value={bad} setValue={setBad} />
+        </div>
+        </div>
       <div>
         <Statistics
           good={good}
