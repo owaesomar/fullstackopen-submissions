@@ -1,5 +1,16 @@
 import { useState } from "react";
 import Feedback from "./Feedback";
+const Statistics = (props) => {
+  return(<div>
+    <h1>Statistics</h1>
+    <p>good {props.good}</p>
+    <p>neutral {props.neutral}</p>
+    <p>bad {props.bad}</p>
+    <p>average {props.average}</p>
+    <p>percentage {props.percentage} %</p>
+  </div>)
+};
+
 const App = () => {
   // save clicks of each button to its own state
   const [good, setGood] = useState(0);
@@ -9,9 +20,8 @@ const App = () => {
   //const [percentage, setPercentage] = useState(0);
 
   let total = good + neutral + bad;
-  let average = total ? ((good*1)+(bad*-1)/total) : 0
-  console.log(average)
-  let percentage = total ? (good/total * 100) : 0
+  let average = total ? ((good * 1) + (bad * -1)) / total : 0;
+  let percentage = total ? (good / total) * 100 : 0;
   return (
     <>
       <div>
@@ -21,12 +31,7 @@ const App = () => {
         <Feedback name={"bad"} value={bad} setValue={setBad} />
       </div>
       <div>
-        <h1>Statistics</h1>
-        <p>good {good}</p>
-        <p>neutral {neutral}</p>
-        <p>bad {bad}</p>
-        <p>average {average}</p>
-        <p>percentage {percentage} %</p>
+        <Statistics good={good} neutral={neutral} bad={bad} average={average} percentage={percentage}/>
       </div>
     </>
   );
