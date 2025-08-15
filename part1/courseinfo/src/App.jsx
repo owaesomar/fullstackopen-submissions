@@ -26,20 +26,27 @@ const App = () => {
     let x = Math.floor(Math.random() * anecdotes.length);
     return x;
   };
-  console.log(votes);
-   const updateVotes = (selected)=>{
+ const updateVotes = (selected)=>{
+    console.log(selected)
     const newVotes = [...votes]
-    newVotes[selected] += 1 
+    console.log(newVotes)
+    console.log(newVotes[selected])
+    newVotes[selected] += 1
     setVotes(newVotes)
+    
   }
-   return (
+  console.log(votes)
+ 
+  return (
     <div>
       <div>{anecdotes[selected]}</div>
       <div>
         <button onClick={() => updateVotes(selected)}>vote</button>
         <button onClick={() => setSelected(random())}>next anecdote</button>
+
       </div>
       <div><p>has {votes[selected]} votes</p></div>
+
     </div>
   );
 };
