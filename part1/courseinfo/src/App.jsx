@@ -21,32 +21,48 @@ const App = () => {
   //   7:0,
   // }`
   const [selected, setSelected] = useState(0);
-  const [votes, setVotes] = useState(Array(anecdotes.length).fill(0))
+  const [votes, setVotes] = useState(Array(anecdotes.length).fill(0));
   const random = () => {
     let x = Math.floor(Math.random() * anecdotes.length);
     return x;
   };
- const updateVotes = (selected)=>{
-    console.log(selected)
-    const newVotes = [...votes]
-    console.log(newVotes)
-    console.log(newVotes[selected])
-    newVotes[selected] += 1
-    setVotes(newVotes)
-    
-  }
-  console.log(votes)
- 
+  const updateVotes = (selected) => {
+    const newVotes = [...votes];
+    newVotes[selected] += 1;
+    setVotes(newVotes);
+  };
+  const highestVote = () => {
+    let highestvote = 0 
+    let topAnecdote = ""
+
+    votes.forEach((vote,index)=>{
+      if(vote > highestvote){
+        highestvote = vote 
+        topAnecdote = anecdotes[index]
+      }
+    })
+    return({highestvote,topAnecdote})
+  };
+  const top = highestVote()
   return (
     <div>
-      <div>{anecdotes[selected]}</div>
       <div>
-        <button onClick={() => updateVotes(selected)}>vote</button>
-        <button onClick={() => setSelected(random())}>next anecdote</button>
+        <h1>Annecdote of the day</h1>
 
+        <div>{anecdotes[selected]}</div>
+        <div>
+          <button onClick={() => updateVotes(selected)}>vote</button>
+          <button onClick={() => setSelected(random())}>next anecdote</button>
+        </div>
+        <div>
+          <p>has {votes[selected]} votes</p>
+        </div>
       </div>
-      <div><p>has {votes[selected]} votes</p></div>
-
+      <div>
+        <h1>Annecdote with most votes</h1>
+        <p>{top.topAnecdote}</p>
+        <p>has {top.highestvote} votes</p>
+      </div>
     </div>
   );
 };
